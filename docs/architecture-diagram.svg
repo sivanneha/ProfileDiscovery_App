@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Roboto, Arial, sans-serif">
+  <rect width="1000" height="720" fill="#FFFFFF"/>
+  <text x="500" y="40" text-anchor="middle" font-size="26" font-weight="600" fill="#0D47A1">Profile Discovery App — High-Level Architecture (MVVM)</text>
+
+  <!-- UI Layer -->
+  <rect x="60" y="70" width="880" height="120" rx="10" fill="#E8EEFB" stroke="#0D47A1" stroke-width="2"/>
+  <text x="90" y="98" font-size="18" font-weight="600" fill="#0D47A1">UI Layer — Jetpack Compose (Material 3)</text>
+  <text x="90" y="125" font-size="14" fill="#000000">Auth: Login / Register / Forgot Password   •   Profile: Create / Edit / View</text>
+  <text x="90" y="148" font-size="14" fill="#000000">Discovery: Browse / Search / Filter / Detail   •   Favorites   •   Settings (Dark Mode, Logout)</text>
+  <text x="90" y="171" font-size="13" fill="#444444">Navigation: Navigation-Compose (NavGraph + bottom nav shell)</text>
+
+  <!-- arrow down -->
+  <line x1="500" y1="190" x2="500" y2="220" stroke="#0D47A1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ViewModel Layer -->
+  <rect x="60" y="220" width="880" height="100" rx="10" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <text x="90" y="248" font-size="18" font-weight="600" fill="#E65100">ViewModel Layer (state holders, one per screen)</text>
+  <text x="90" y="275" font-size="14" fill="#000000">LoginVM • RegisterVM • ForgotPasswordVM • ProfileVM • DiscoveryVM • ProfileDetailVM • FavoritesVM • SettingsVM</text>
+  <text x="90" y="298" font-size="13" fill="#444444">Exposes UI state via StateFlow; survives configuration changes; injected with Hilt (@HiltViewModel)</text>
+
+  <line x1="500" y1="320" x2="500" y2="350" stroke="#0D47A1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Repository Layer -->
+  <rect x="60" y="350" width="880" height="100" rx="10" fill="#E8F5E9" stroke="#1B5E20" stroke-width="2"/>
+  <text x="90" y="378" font-size="18" font-weight="600" fill="#1B5E20">Repository Layer (single source of truth per domain)</text>
+  <text x="90" y="405" font-size="14" fill="#000000">AuthRepository   •   ProfileRepository   •   DiscoveryRepository</text>
+  <text x="90" y="428" font-size="13" fill="#444444">Coordinates local + remote data sources, maps errors, returns Resource&lt;T&gt; (Loading/Success/Error)</text>
+
+  <line x1="280" y1="450" x2="280" y2="490" stroke="#0D47A1" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="720" y1="450" x2="720" y2="490" stroke="#0D47A1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Local Data Layer -->
+  <rect x="60" y="490" width="430" height="160" rx="10" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2"/>
+  <text x="90" y="518" font-size="18" font-weight="600" fill="#6A1B9A">Local Data Sources</text>
+  <text x="90" y="546" font-size="14" fill="#000000">Room Database</text>
+  <text x="110" y="566" font-size="13" fill="#444444">UserEntity • ProfileEntity • FavoriteEntity • CachedProfileEntity</text>
+  <text x="90" y="592" font-size="14" fill="#000000">Jetpack DataStore (Preferences)</text>
+  <text x="110" y="612" font-size="13" fill="#444444">Session (logged-in user) • Dark Mode flag</text>
+  <text x="90" y="636" font-size="13" fill="#444444">Used for: session mgmt, saved/favorite profiles, cached feed</text>
+
+  <!-- Remote Data Layer -->
+  <rect x="510" y="490" width="430" height="160" rx="10" fill="#E1F5FE" stroke="#01579B" stroke-width="2"/>
+  <text x="540" y="518" font-size="18" font-weight="600" fill="#01579B">Remote Data Source</text>
+  <text x="540" y="546" font-size="14" fill="#000000">Retrofit + Moshi + OkHttp</text>
+  <text x="560" y="566" font-size="13" fill="#444444">RandomUserApiService → randomuser.me public API</text>
+  <text x="560" y="586" font-size="13" fill="#444444">Loading / Success / Error handling via Resource&lt;T&gt;</text>
+  <text x="560" y="606" font-size="13" fill="#444444">DTOs mapped to domain UserProfile model</text>
+  <text x="540" y="634" font-size="13" fill="#444444">Used for: Discovery feed (browse profiles)</text>
+
+  <!-- DI box -->
+  <rect x="60" y="670" width="880" height="40" rx="8" fill="#ECEFF1" stroke="#37474F" stroke-width="1.5"/>
+  <text x="500" y="696" text-anchor="middle" font-size="14" fill="#37474F">Cross-cutting: Dependency Injection (Hilt) wires DB / Network / Repositories into ViewModels across every layer above</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#0D47A1"/>
+    </marker>
+  </defs>
+</svg>
